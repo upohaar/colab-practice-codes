@@ -527,6 +527,12 @@ if __name__ == "__main__":
                 self.queue.task_done()
 
 
+  if item is None:
+                await self.queue.put(None)  # type: ignore
+                self.queue.task_done()
+                break               
+
+
 
 
 
@@ -552,3 +558,4 @@ while True:
     else:
         print(f"Correct! You found it in {attempts} attempts.")
         break
+
