@@ -551,3 +551,9 @@ while True:
         print(f"Correct! You found it in {attempts} attempts.")
         break
 
+number = 7
+
+if number % 2 == 0:
+    print("Even")
+else:
+    print("Odd")
