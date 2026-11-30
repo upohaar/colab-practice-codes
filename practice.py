@@ -531,14 +531,6 @@ if __name__ == "__main__":
                 await self.queue.put(None)  # type: ignore
                 self.queue.task_done()
                 break               
-
-
-
-
-
-
-
-
 import random
 
 # Generate a random number between 1 and 20
