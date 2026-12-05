@@ -558,8 +558,6 @@ if number % 2 == 0:
 else:
     print("Odd")
 
-
-
 x = 10
 y = 5
 name = "Alice"
@@ -570,3 +568,15 @@ total = x + y
 # Printing variables (using an 'f-string' to mix text and variables)
 print(f"Hi {name}, the total of {x} + {y} is {total}.")
 
+from contextlib import contextmanager
+
+@contextmanager
+def managed_resource(name: str):
+    print(f"Opening {name}")
+    try:
+        yield name.upper()
+    finally:
+        print(f"Closing {name}")
+
+with managed_resource("database") as db:
+    print(f"Working with {db}")
