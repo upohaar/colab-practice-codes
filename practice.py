@@ -609,20 +609,20 @@
 
 
 
-from dataclasses import dataclass
+# from dataclasses import dataclass
 
-@dataclass
-class Task:
-    title: str
-    priority: int = 1
-    completed: bool = False
+# @dataclass
+# class Task:
+#     title: str
+#     priority: int = 1
+#     completed: bool = False
 
-    def complete(self) -> None:
-        self.completed = True
+#     def complete(self) -> None:
+#         self.completed = True
 
-item = Task("Refactor API", priority=2)
-item.complete()
-print(item)  # Task(title='Refactor API', priority=2, completed=True)
+# item = Task("Refactor API", priority=2)
+# item.complete()
+# print(item)  # Task(title='Refactor API', priority=2, completed=True)
 
 
 
