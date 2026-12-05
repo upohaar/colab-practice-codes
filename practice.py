@@ -589,20 +589,37 @@
 # large_sum = sum(n**2 for n in range(1_000_000))
 
 
-import time
-from functools import wraps
+# import time
+# from functools import wraps
 
-def timer(func):
-    @wraps(func)
-    def wrapper(*args, **kwargs):
-        start = time.perf_counter()
-        result = func(*args, **kwargs)
-        print(f"{func.__name__} took {time.perf_counter() - start:.4f}s")
-        return result
-    return wrapper
+# def timer(func):
+#     @wraps(func)
+#     def wrapper(*args, **kwargs):
+#         start = time.perf_counter()
+#         result = func(*args, **kwargs)
+#         print(f"{func.__name__} took {time.perf_counter() - start:.4f}s")
+#         return result
+#     return wrapper
 
-@timer
-def slow_task():
-    time.sleep(0.5)
+# @timer
+# def slow_task():
+#     time.sleep(0.5)
 
-slow_task()
+# slow_task()
+
+
+
+from dataclasses import dataclass
+
+@dataclass
+class Task:
+    title: str
+    priority: int = 1
+    completed: bool = False
+
+    def complete(self) -> None:
+        self.completed = True
+
+item = Task("Refactor API", priority=2)
+item.complete()
+print(item)  # Task(title='Refactor API', priority=2, completed=True)
