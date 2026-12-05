@@ -623,3 +623,20 @@ class Task:
 item = Task("Refactor API", priority=2)
 item.complete()
 print(item)  # Task(title='Refactor API', priority=2, completed=True)
+
+
+
+
+
+
+
+from collections import Counter, defaultdict
+
+# Count frequencies cleanly
+words = ["apple", "banana", "apple", "cherry", "banana", "apple"]
+counts = Counter(words)  # Counter({'apple': 3, 'banana': 2, 'cherry': 1})
+
+# Group items without checking if keys exist first
+grouped = defaultdict(list)
+for word in words:
+    grouped[len(word)].append(word)
