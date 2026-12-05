@@ -580,3 +580,10 @@ def managed_resource(name: str):
 
 with managed_resource("database") as db:
     print(f"Working with {db}")
+
+# List comprehension: square only even numbers
+numbers = [1, 2, 3, 4, 5, 6]
+even_squares = [n**2 for n in numbers if n % 2 == 0]  # [4, 16, 36]
+
+# Generator expression: memory-efficient sum
+large_sum = sum(n**2 for n in range(1_000_000))
