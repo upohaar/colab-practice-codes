@@ -587,3 +587,22 @@ even_squares = [n**2 for n in numbers if n % 2 == 0]  # [4, 16, 36]
 
 # Generator expression: memory-efficient sum
 large_sum = sum(n**2 for n in range(1_000_000))
+
+
+import time
+from functools import wraps
+
+def timer(func):
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+        start = time.perf_counter()
+        result = func(*args, **kwargs)
+        print(f"{func.__name__} took {time.perf_counter() - start:.4f}s")
+        return result
+    return wrapper
+
+@timer
+def slow_task():
+    time.sleep(0.5)
+
+slow_task()
